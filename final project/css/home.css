@@ -855,3 +855,170 @@ footer {
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Navbar Inner */
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Hamburger Button */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+
+/* Mobile Responsive Navbar */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 15px 0;
+        border-radius: 30px;
+    }
+
+    .navbar-inner {
+        position: relative;
+        flex-wrap: wrap;
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo span {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Show Hamburger */
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    /* Hide Navigation Initially */
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, #00c6ff, #7f10ed);
+        padding: 15px;
+        border-radius: 15px;
+        gap: 10px;
+        z-index: 100;
+    }
+
+    /* Show Navigation When Clicked */
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        text-align: center;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .apply-btn {
+        order: 3;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
