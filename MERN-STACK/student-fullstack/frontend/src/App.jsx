@@ -131,7 +131,7 @@
 
 
 function App() {
-  const name="liya"
+  const name="LIYAURRAHMAN"
   const age=20
 
   return (
@@ -140,8 +140,10 @@ function App() {
       <h2>WELCOME {name}</h2>
       <p>Age: {age}</p>
     </div>
-  )
-}
+  );
+};
+
+export default App;
 
 
 
