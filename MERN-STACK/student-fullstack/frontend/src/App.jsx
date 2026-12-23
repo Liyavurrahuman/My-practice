@@ -167,9 +167,25 @@
 // export default App;
 
 
+import studentscard from './components/studentcard.jsx';
 
+function App() {
+  return(
+    <>
+      <studentcard 
+      name="John Doe" 
+      age={20}
+       course="Computer Science" />
 
+        <studentcard 
+      name="John Doe" 
+      age={20}
+       course="Computer Science" />
+    </>
+  );
+}
 
+export default App;
 
 
 
