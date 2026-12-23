@@ -154,14 +154,15 @@ import Navbar from './components/Navbar.jsx';
 function App() {
   return (
     <div>
-      <Navbar>
-        
-      </Navbar>
+      <Navbar/>
+        <h1>dashbord</h1>
+        <p>Welcome to your dashboard</p>
+      
     </div>
-  )
+  );
 
 }
 
 
-
+export default App;
 
