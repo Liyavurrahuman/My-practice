@@ -130,23 +130,37 @@
 //new my code
 
 
-function App() {
-  const name="LIYAURRAHMAN"
-  const age=20
+// function App() {
+//   const name="LIYAURRAHMAN"
+//   const age=20
 
+//   return (
+//     <div>
+//       <h1>STUDENTS MANAGEMENT SYSTEM</h1>
+//       <h2>WELCOME {name}</h2>
+//       <p>Age: {age}</p>
+//     </div>
+//   );
+// };
+
+// export default App;
+
+// code new my code
+
+
+
+import Navbar from './components/Navbar.jsx';
+
+function App() {
   return (
     <div>
-      <h1>STUDENTS MANAGEMENT SYSTEM</h1>
-      <h2>WELCOME {name}</h2>
-      <p>Age: {age}</p>
+      <Navbar>
+        
+      </Navbar>
     </div>
-  );
-};
+  )
 
-export default App;
-
-
-
+}
 
 
 
