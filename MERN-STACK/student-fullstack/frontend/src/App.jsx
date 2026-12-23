@@ -149,20 +149,27 @@
 
 
 
-import Navbar from './components/Navbar.jsx';
+// import Navbar from './components/Navbar.jsx';
 
-function App() {
-  return (
-    <div>
-      <Navbar/>
-        <h1>dashbord</h1>
-        <p>Welcome to your dashboard</p>
+// function App() {
+//   return (
+//     <div>
+//       <Navbar/>
+//         <h1>dashbord</h1>
+//         <p>Welcome to your dashboard</p>
       
-    </div>
-  );
+//     </div>
+//   );
 
-}
+// }
 
 
-export default App;
+// export default App;
+
+
+
+
+
+
+
 
