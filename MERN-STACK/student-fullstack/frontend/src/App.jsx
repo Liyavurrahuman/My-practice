@@ -227,24 +227,54 @@
 
 
 
-function App(){
-  function handlewelcome(){
-    alert('Welcome to the Student Management System!');
-  }
-  function handlethankyou(){
-    alert('Thank you for using the Student Management System!');
-  }
+// function App(){
+//   function handlewelcome(){
+//     alert('Welcome to the Student Management System!');
+//   }
+//   function handlethankyou(){
+//     alert('Thank you for using the Student Management System!');
+//   }
 
 
-return(
-  <>
-  <button onClick={handlewelcome}>Welcome</button>
-  <button onClick={handlethankyou}>Thank You</button>
-  </>
-);
+// return(
+//   <>
+//   <button onClick={handlewelcome}>Welcome</button>
+//   <button onClick={handlethankyou}>Thank You</button>
+//   </>
+// );
+// }
+
+// export default App;
+
+
+
+
+import { useState } from 'react';
+
+function App() {
+  const [isloggedIn, setIsLoggedIn] = useState(false);
+
+  return(
+    <>
+    {isloggedIn ? (
+      
+        <h1>Welcome to the Student Management System!</h1>
+    ) :
+    (
+      <h1>Please log in to access the Student Management System.</h1>
+    )
+        }
+    </>
+  )
 }
+  
 
-export default App;
+
+
+
+
+
+
 
 
 
