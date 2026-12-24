@@ -279,33 +279,58 @@
 
 // list rendering
 
-function App(){
-  const students=[
-    { name: "John Doe", age: 20, course: "Computer Science" },
-    { name: "Jane Smith", age: 22, course: "Mathematics" },
-    { name: "Bob Johnson", age: 21, course: "Physics" }
-  ];
-  return(
-    <>
-    <h1>Student List</h1>
-    {students.map(student => (
-      <p key={student.name}>
-        {student.name}, {student.age}, {student.course}
-      </p>
-    ))}
-    </>
+// function App(){
+//   const students=[
+//     { name: "John Doe", age: 20, course: "Computer Science" },
+//     { name: "Jane Smith", age: 22, course: "Mathematics" },
+//     { name: "Bob Johnson", age: 21, course: "Physics" }
+//   ];
+//   return(
+//     <>
+//     <h1>Student List</h1>
+//     {students.map(student => (
+//       <p key={student.name}>
+//         {student.name}, {student.age}, {student.course}
+//       </p>
+//     ))}
+//     </>
+//   );
+// }
+
+
+// export default App;
+
+
+
+
+//controlled component
+
+import { useState } from 'react';
+
+function App() {
+  const [name, setName] = useState('');
+
+  function handlesubmit(event){
+    event.preventDefault();
+    alert(`Submitted name: ${name}`);
+  }
+  return (
+   <>
+    <h1>Add student name</h1>
+    <form onSubmit={handlesubmit}>
+      <label>student name</label>
+      <input
+        type="text"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        placeholder="Enter student name"
+      />
+      <button type="submit">Submit</button>
+    </form>
+   </>
   );
 }
 
-
 export default App;
-
-
-
-
-
-
-
-
 
 
