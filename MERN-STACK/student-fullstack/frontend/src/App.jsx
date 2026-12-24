@@ -264,12 +264,14 @@ function App() {
       <h1>Please log in to access the Student Management System.</h1>
     )
         }
+        <button onClick={() => setIsLoggedIn(v=> !v)}>
+          {isloggedIn ? 'Log Out' : 'Log In'}</button>
     </>
-  )
+  );
 }
   
 
-
+export default App;
 
 
 
