@@ -210,27 +210,41 @@
 
                      // button click event
 
+// function App(){
+//   function handleClick() {
+//     alert('Button clicked!');
+// }
+
+// return(
+//   <div>
+//     <h1>Click the button</h1>
+//     <button onClick={handleClick}>Click me</button>
+//   </div>
+// );
+// }
+
+// export default App;
+
+
+
 function App(){
-  function handleClick() {
-    alert('Button clicked!');
-}
+  function handlewelcome(){
+    alert('Welcome to the Student Management System!');
+  }
+  function handlethankyou(){
+    alert('Thank you for using the Student Management System!');
+  }
+
 
 return(
-  <div>
-    <h1>Click the button</h1>
-    <button onClick={handleClick}>Click me</button>
-  </div>
+  <>
+  <button onClick={handlewelcome}>Welcome</button>
+  <button onClick={handlethankyou}>Thank You</button>
+  </>
 );
 }
 
 export default App;
-
-
-
-
-
-
-
 
 
 
