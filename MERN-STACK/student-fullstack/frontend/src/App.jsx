@@ -167,25 +167,49 @@
 // export default App;
 
 
-import studentscard from './components/studentcard.jsx';
+// import studentscard from './components/studentcard.jsx';
 
-function App() {
-  return(
-    <>
-      <studentcard 
-      name="John Doe" 
-      age={20}
-       course="Computer Science" />
+// function App() {
+//   return(
+//     <>
+//       <studentcard 
+//       name="John Doe" 
+//       age={20}
+//        course="Computer Science" />
 
-        <studentcard 
-      name="John Doe" 
-      age={20}
-       course="Computer Science" />
-    </>
-  );
+//         <studentcard 
+//       name="John Doe" 
+//       age={20}
+//        course="Computer Science" />
+//     </>
+//   );
+// }
+
+// export default App;
+
+
+
+import {useState} from 'react';
+
+function App(){
+  const [count,setCount]=useState(0);
+
+ return(
+  <>
+  <h1>Count: {count}</h1>
+  <button onClick={()=>setCount(c=>c+1)}>Increment</button>
+  <button onClick={()=>setCount(c=>c-1)}>Decrement</button>
+  <button onClick={()=>setCount(0)}>Reset</button>
+  </>
+ )
 }
 
-export default App;
+
+
+
+
+
+
 
 
 
