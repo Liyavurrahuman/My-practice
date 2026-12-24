@@ -249,29 +249,58 @@
 
 
 
-import { useState } from 'react';
+// import { useState } from 'react';
 
-function App() {
-  const [isloggedIn, setIsLoggedIn] = useState(false);
+// function App() {
+//   const [isloggedIn, setIsLoggedIn] = useState(false);
 
+//   return(
+//     <>
+//     {isloggedIn ? (
+      
+//         <h1>Welcome to the Student Management System!</h1>
+//     ) :
+//     (
+//       <h1>Please log in to access the Student Management System.</h1>
+//     )
+//         }
+//         <button onClick={() => setIsLoggedIn(v=> !v)}>
+//           {isloggedIn ? 'Log Out' : 'Log In'}</button>
+//     </>
+//   );
+// }
+  
+
+// export default App;
+
+
+
+
+
+// list rendering
+
+function App(){
+  const students=[
+    { name: "John Doe", age: 20, course: "Computer Science" },
+    { name: "Jane Smith", age: 22, course: "Mathematics" },
+    { name: "Bob Johnson", age: 21, course: "Physics" }
+  ];
   return(
     <>
-    {isloggedIn ? (
-      
-        <h1>Welcome to the Student Management System!</h1>
-    ) :
-    (
-      <h1>Please log in to access the Student Management System.</h1>
-    )
-        }
-        <button onClick={() => setIsLoggedIn(v=> !v)}>
-          {isloggedIn ? 'Log Out' : 'Log In'}</button>
+    <h1>Student List</h1>
+    {students.map(student => (
+      <p key={student.name}>
+        {student.name}, {student.age}, {student.course}
+      </p>
+    ))}
     </>
   );
 }
-  
+
 
 export default App;
+
+
 
 
 
