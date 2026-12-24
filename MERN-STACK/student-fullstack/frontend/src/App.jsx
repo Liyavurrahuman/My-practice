@@ -305,32 +305,39 @@
 
 //controlled component
 
-import { useState } from 'react';
+// import { useState } from 'react';
 
-function App() {
-  const [name, setName] = useState('');
+// function App() {
+//   const [name, setName] = useState('');
 
-  function handlesubmit(event){
-    event.preventDefault();
-    alert(`Submitted name: ${name}`);
-  }
-  return (
-   <>
-    <h1>Add student name</h1>
-    <form onSubmit={handlesubmit}>
-      <label>student name</label>
-      <input
-        type="text"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        placeholder="Enter student name"
-      />
-      <button type="submit">Submit</button>
-    </form>
-   </>
-  );
-}
+//   function handlesubmit(event){
+//     event.preventDefault();
+//     alert(`Submitted name: ${name}`);
+//   }
+//   return (
+//    <>
+//     <h1>Add student name</h1>
+//     <form onSubmit={handlesubmit}>
+//       <label>student name</label>
+//       <input
+//         type="text"
+//         value={name}
+//         onChange={(event) => setName(event.target.value)}
+//         placeholder="Enter student name"
+//       />
+//       <button type="submit">Submit</button>
+//     </form>
+//    </>
+//   );
+// }
 
-export default App;
+// export default App;
+
+
+
+
+
+
+
 
 
