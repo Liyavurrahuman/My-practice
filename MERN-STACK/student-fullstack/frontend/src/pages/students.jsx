@@ -15,5 +15,79 @@ function addstudents(event){
     event.preventDefault();
 
     const parseAge=Number(age);
+     
+    
+    if(
+        !name.trim() ||
+        !Number.isInteger(parseAge) ||
+        parseAge<16 ||
+        parseAge>70
+    )
+    {
+        
+        return;
+    }
+
+    const newStudent={
+        id:crypto.vandomVVID,
+        name:name.trim,
+        age:parseAge
+    };
+
+    setStudents(previousStudents=>[
+        ...previousStudents,newStudent]);
+
+        setName("");
+        setAge("");
+
+
+        function deleteStudent(id){
+            setStudents(previousStudents=>
+                previousStudents.filter(student=>student.id!==id));
+            }
+    
+ }
+   
+
+      return(
+        <div>
+            <h1>Students</h1>
+            <form onSubmit={addstudents}>
+                <input type="text" placeholder='Name' value={name} onChange={(e)=>setName(e.target.value)}/>
+                <input type="number" placeholder='Age' value={age} onChange={(e)=>setAge(e.target.value)}/>
+                <button type='submit'>Add Student</button>
+
+
+                <h2>students List</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {students.map(student=>(
+                            <tr key={student.id}>
+                                <td>{student.name}</td>
+                                <td>{student.age}</td>
+                                <td>
+                                    <button onClick={()=>deleteStudent(student.id)}>Delete</button>
+                                </td>
+                            </tr>
+                        ))} 
+                                
+                    </tbody>
+                </table>
+
+                
+            </form>
+            </div>
+      );
+            
+ 
 }
-}
+
+
+export default students;
