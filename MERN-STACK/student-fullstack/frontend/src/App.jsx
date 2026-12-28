@@ -334,15 +334,22 @@
 // export default App;
 
 
-// import { Routes, Route, Link } from 'react-router-dom';
-// function Home() {
-//   return (
-//     <div>
-//       <h1>HOME PAGE</h1>
-//       <p>Welcome to the Student Management System!</p>
-//     </div>
-//   );
-// }
+import { Routes, Route, Link } from 'react-router-dom';
+import Students from './pages/students.jsx';
+
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+
+
+function Home() {
+  return (
+    <div>
+      <h1>HOME PAGE</h1>
+      <p>Welcome to the Student Management System!</p>
+    </div>
+  );
+}
 
 // function About() {
 //   return (
@@ -353,34 +360,36 @@
 //   );
 // }
 
-// function Contact() {
-//   return (
-//     <div>
-//       <h1>CONTACT PAGE</h1>
-//       <p>If you have any questions or feedback, please contact us.</p>
-//     </div>
-//   );
-// }
+function Contact() {
+  return (
+    <div>
+      <h1>CONTACT PAGE</h1>
+      <p>If you have any questions or feedback, please contact us.</p>
+    </div>
+  );
+}
 
-// function App() {
-//   return (
-//     <>
-//       <nav>
-//         <Link to="/">Home</Link> {' | '}
-//         <Link to="/about">About</Link> {' | '}
-//         <Link to="/contact">Contact</Link>
-//       </nav>
+function App() {
+  return (
+    <>
+      <nav>
+        <Link to="/">Home</Link> {' | '}
+        <Link to="/about">About</Link> {' | '}
+        <Link to="/contact">Contact</Link>
+      </nav>
 
-//       <Routes>
-//         <Route path="/" element={<Home />} />
-//         <Route path="/about" element={<About />} />
-//         <Route path="/contact" element={<Contact />} />
-//       </Routes>
-//     </>
-//   );
-// }
+      <p>Bckend API:(API_URL)</p>
 
-// export default App;
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </>
+  );
+}
+
+export default App;
 
 
 
@@ -393,18 +402,18 @@
 // mini project
 
 
-import Students from './pages/students.jsx';
-import students from './pages/students.jsx';
+// import Students from './pages/students.jsx';
+// import students from './pages/students.jsx';
 
-const API_URL=import.meta.env.VITE_API_URL;
+// const API_URL=import.meta.env.VITE_API_URL;
 
-function App(){
-  return(
-    <Students/>
-  );
-}
+// function App(){
+//   return(
+//     <Students/>
+//   );
+// }
 
-export default App;
+// export default App;
 
 
 
