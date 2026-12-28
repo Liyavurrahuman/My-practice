@@ -29,8 +29,8 @@ function addstudents(event){
     }
 
     const newStudent={
-        id:crypto.vandomVVID,
-        name:name.trim,
+        id:crypto.randomUUID(),
+        name:name.trim(),
         age:parseAge
     };
 
