@@ -394,6 +394,9 @@
 
 
 import Students from './pages/students.jsx';
+import students from './pages/students.jsx';
+
+const API_URL=import.meta.env.VITE_API_URL;
 
 function App(){
   return(
@@ -402,3 +405,8 @@ function App(){
 }
 
 export default App;
+
+
+
+
+
