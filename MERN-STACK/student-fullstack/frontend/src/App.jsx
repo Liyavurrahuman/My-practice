@@ -351,14 +351,14 @@ function Home() {
   );
 }
 
-// function About() {
-//   return (
-//     <div>
-//       <h1>ABOUT PAGE</h1>
-//       <p>This is a simple student management system built with React.</p>
-//     </div>
-//   );
-// }
+function About() {
+  return (
+    <div>
+      <h1>ABOUT PAGE</h1>
+      <p>This is a simple student management system built with React.</p>
+    </div>
+  );
+}
 
 function Contact() {
   return (
@@ -378,7 +378,7 @@ function App() {
         <Link to="/contact">Contact</Link>
       </nav>
 
-      <p>Bckend API:(API_URL)</p>
+      <p>Backend API: {API_URL}</p>
 
       <Routes>
         <Route path="/" element={<Home />} />
