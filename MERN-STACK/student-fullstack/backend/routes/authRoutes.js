@@ -7,25 +7,38 @@ const router = express.Router();
 // /login API
 
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
+  
 
   try {
-    const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
+    const { email, password } = req.body;
 
-    if (rows.length === 0) {
+    if (!email || !password) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
+//find user by email
 
-    const user = rows[0];
-    const isMatch = await bcrypt.compare(password, user.password);
+const result = await pool.query
+(
+    'SELECT * FROM users WHERE email = $1', [email]
+);
+   if (result.rows.length === 0) {
+        return res.status(401).json
+        ({ message: 'Invalid credentials' });
 
-    if (!isMatch) {
-      return res.status(401).json({ message: 'Invalid credentials' });
-    }
+   }
+//verify password
 
-    res.json({ message: 'Login successful', user });
-  } catch (error) {
-    console.error('Error during login:', error);
-    res.status(500).json({ message: 'Internal server error' });
+        const ismatch = await bcrypt.compare(password, result.rows[0].password);
+        if (!ismatch) {
+            return res.status(401).json
+            ({ message: 'Invalid credentials' });
+        }
+        
+        res.status(200).json
+        ({ message: 'Login successful' 
+            user: { id: result.rows[0].id, email: result.rows[0].email }
+        });
+
   }
-});
+}
+);
