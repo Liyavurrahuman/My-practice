@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import apiRequest from '../services/api';
+import apiRequest from '../service/api';
 
 function Login(){
     const [email,setEmail]=useState("");
