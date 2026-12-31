@@ -34,14 +34,6 @@ async function handlelogin(event){
 
 
 
-
-
-
-
-
-
-
-
 // function handlelogin(event){
 //     event.preventDefault();
 
