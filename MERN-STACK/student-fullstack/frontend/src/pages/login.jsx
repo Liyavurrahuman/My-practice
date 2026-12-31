@@ -10,14 +10,23 @@ async function handlelogin(event){
     event.preventDefault();
 
     try{
-        const response=await apiRequest.post("/auth/login",{
+        const response=await apiRequest("/auth/login",{
             method:"POST",
             headers:{
                 "Content-Type":"application/json"
             },
-            body:JSON.stringify({email,password})
-        });
+            body:JSON.stringify({
+                email:email,
+                password:password
+            })
+        }
+    );
+        alert(data.message);
         console.log(response.data);
+    }
+    catch(error){
+        console.error("Login failed",error);
+        alert("Login failed");
     }
 }
 
