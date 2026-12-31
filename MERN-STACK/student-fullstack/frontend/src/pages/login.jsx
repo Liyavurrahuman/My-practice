@@ -1,19 +1,46 @@
 import {useState} from 'react';
+import apiRequest from '../services/api';
 
 function Login(){
     const [email,setEmail]=useState("");
     const [password,setPassword]=useState("");
 
 
-
-function handlelogin(event){
+async function handlelogin(event){
     event.preventDefault();
 
+    try{
+        const response=await apiRequest.post("/auth/login",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({email,password})
+        });
+        console.log(response.data);
+    }
+}
 
-    console.log("Email:",email);
-    console.log("Password:",password);
 
-   }
+
+
+
+
+
+
+
+
+
+
+
+// function handlelogin(event){
+//     event.preventDefault();
+
+
+//     console.log("Email:",email);
+//     console.log("Password:",password);
+
+//    }
 
  return(
     <div>

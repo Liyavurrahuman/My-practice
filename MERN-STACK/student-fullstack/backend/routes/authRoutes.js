@@ -35,10 +35,20 @@ const result = await pool.query
         }
         
         res.status(200).json
-        ({ message: 'Login successful' 
-            user: { id: result.rows[0].id, email: result.rows[0].email }
+        ({ message: 'Login successful',
+            user:{
+              user_id:user.user_id,
+               email:user.email }
         });
 
   }
+        catch (error) {
+          console.log(error.message);
+          res.status(500).json({ 
+            message: 'Server error' 
+          });
+        }
 }
 );
+export default router;
+
