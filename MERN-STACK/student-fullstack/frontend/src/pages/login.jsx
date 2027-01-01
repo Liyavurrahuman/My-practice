@@ -110,6 +110,9 @@ function Login() {
 
             console.log(data);
 
+            localStorage.setItem("user_id", data.user.user_id);
+            localStorage.setItem("token", data.token);
+
             if (data.message === "Login successful") {
                 console.log("User ID:", data.user.user_id);
                 console.log("Email:", data.user.email);
