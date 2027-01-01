@@ -66,6 +66,7 @@
 import express from 'express';
 import pool from '../config/db.js';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 const router = express.Router();
 
@@ -112,14 +113,36 @@ router.post('/login', async (req, res) => {
         }
 
         // Login successful
+        // res.status(200).json({
+        //     message: 'Login successful',
+
+        //     user: {
+        //         user_id: user.user_id,
+        //         email: user.email
+        //     }
+        // });
+
+        //create JWT token
+        const token = jwt.sign(
+            { user_id: user.user_id, 
+                email: user.email },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
+
+       // Send token in response
         res.status(200).json({
             message: 'Login successful',
-
+            token: token,
             user: {
                 user_id: user.user_id,
                 email: user.email
             }
-        });
+        }); 
+
+
+
+
 
     } catch (error) {
 
