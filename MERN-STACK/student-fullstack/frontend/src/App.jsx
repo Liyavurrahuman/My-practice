@@ -350,7 +350,7 @@
 
 
 
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link,useNavigate } from 'react-router-dom';
 import Students from './pages/students.jsx';
 import Login from './pages/login.jsx';
 
@@ -386,6 +386,24 @@ function Contact() {
   );
 }
 
+function Logout() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    alert("You have been logged out.");
+    navigate("/login");
+  }
+
+  return (
+    <div>
+      <h1>LOGOUT PAGE</h1>
+      <p>You have been logged out.</p>
+      <button onClick={handleLogout}>Log In Again</button>
+    </div>
+  );
+}
+
 function App() {
   return (
     <>
@@ -393,7 +411,8 @@ function App() {
         <Link to="/">Home</Link> {' | '}
         <Link to="/about">About</Link> {' | '}
         <Link to="/contact">Contact</Link> {' | '}
-        <Link to="/login">Login</Link>
+        <Link to="/login">Login</Link>{'  '} {'  '}
+        <Link to="/logout">Logout</Link>
       </nav>
 
       <p>Backend API: {API_URL}</p>
@@ -403,6 +422,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/logout" element={<Logout />} />
       </Routes>
     </>
   );
