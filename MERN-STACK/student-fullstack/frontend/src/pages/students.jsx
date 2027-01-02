@@ -115,7 +115,7 @@ function addstudents(event){
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    {/* <tbody>
                         {students.map(student=>(
                             <tr key={student.id}>
                                 <td>{student.name}</td>
@@ -126,7 +126,30 @@ function addstudents(event){
                             </tr>
                         ))} 
                                 
+                    </tbody> */}
+
+                    <tbody>
+                        {students.length===0 ? (
+                            <tr>
+                                <td colSpan="3">No students found</td>
+                            </tr>
+                        ) : (
+                            students.map(student=>(
+                                <tr key={student.id}>
+                                    <td>{student.name}</td>
+                                    <td>{student.age}</td>
+                                    <td>
+                                        <button onClick={()=>deleteStudent(student.id)}>Delete</button>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
                     </tbody>
+
+
+
+
+
                 </table>
 
                 
