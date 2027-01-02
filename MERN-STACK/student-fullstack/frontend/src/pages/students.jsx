@@ -1,33 +1,55 @@
-import {useState} from 'react';
+import {useState,useEffect} from 'react';
 import apiRequest from '../service/api';
 
 function students(){
     const [students, setStudents] = useState([
-        {id:1, name:'John', age:20},
-        {id:2, name:'Jane', age:21},
-        {id:3, name:'Bob', age:22},
+        // {id:1, name:'John', age:20},
+        // {id:2, name:'Jane', age:21},
+        // {id:3, name:'Bob', age:22},
+
+        
     ]);
 
 
 const [name,setName]=useState("");
 const [age,setAge]=useState("");
 
+// async function getStudents(){
+//     try{
+//         const data=await apiRequest('/students');
+//         console.log(data);
+
+
+//     }        
+
+// catch(error){
+//     console.error('Error fetching students:', error);
+// }
+
+
+// }
+
+
+
 async function getStudents(){
     try{
         const data=await apiRequest('/students');
-        console.log(data);
-
-
-    }        
-
-catch(error){
-    console.error('Error fetching students:', error);
+        const formatedStudents=data.map(student=>({
+            id:student._id,
+            name:student.name,
+            age:student.age
+        }));
+        setStudents(formatedStudents);
+        console.log(formatedStudents);
+    }
+    catch(error){
+        console.log('Error fetching students:', error);
+    }
 }
 
-
-}
-
-
+useEffect(()=>{
+    getStudents();
+},[]);
 
 
 
